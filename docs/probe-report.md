@@ -1,6 +1,6 @@
 # 情報源プローブレポート
 
-実行日時: 2026-12-07T11:58:49+09:00 / UA: `saku-event-calendar-collector/1.0 (+https://github.com/a6071280-create/event-calendar-tool)`
+実行日時: 2026-12-14T18:49:12+09:00 / UA: `saku-event-calendar-collector/1.0 (+https://github.com/a6071280-create/event-calendar-tool)`
 
 DBには書き込まないドライラン。`npm run probe`（GitHub Actions の probe ワークフロー）で再生成される。
 
