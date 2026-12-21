@@ -1,17 +1,132 @@
 # 情報源プローブレポート
 
-実行日時: 2026-12-14T18:49:12+09:00 / UA: `saku-event-calendar-collector/1.0 (+https://github.com/a6071280-create/event-calendar-tool)`
+実行日時: 2026-12-21T09:53:42+09:00 / UA: `saku-event-calendar-collector/1.0 (+https://github.com/a6071280-create/event-calendar-tool)`
 
 DBには書き込まないドライラン。`npm run probe`（GitHub Actions の probe ワークフロー）で再生成される。
 
 | サイト | 有効 | 接続 | robots.txt | 取得 | 取得ブロック数 | イベント件数 | 対象店舗数 | エラー内容 |
 |---|---|---|---|---|---|---|---|---|
-| dmm-ptown-amuamu | － | 失敗 | robots.txt なし (HTTP 403) → 全許可扱い | HTTP 403 | 0 | 0 | 0 | HTTPステータス 403 |
-| dmm-ptown-maruhan-saku | － | 失敗 | robots.txt なし (HTTP 403) → 全許可扱い | HTTP 403 | 0 | 0 | 0 | HTTPステータス 403 |
-| dmm-ptown-super-arena-sakudaira | － | 失敗 | robots.txt なし (HTTP 403) → 全許可扱い | HTTP 403 | 0 | 0 | 0 | HTTPステータス 403 |
-| dmm-ptown-dynam-nagano-saku | － | 失敗 | robots.txt なし (HTTP 403) → 全許可扱い | HTTP 403 | 0 | 0 | 0 | HTTPステータス 403 |
-| dmm-ptown-yahho-saku | － | 失敗 | robots.txt なし (HTTP 403) → 全許可扱い | HTTP 403 | 0 | 0 | 0 | HTTPステータス 403 |
-| dmm-ptown-babide-saku | － | 失敗 | robots.txt なし (HTTP 403) → 全許可扱い | HTTP 403 | 0 | 0 | 0 | HTTPステータス 403 |
+| dmm-ptown-amuamu | － | 成功 | 許可 | HTTP 200 (454KB) | 605 | 7 | 1 | － |
+| dmm-ptown-maruhan-saku | － | 成功 | 許可 | HTTP 200 (327KB) | 460 | 0 | 0 | － |
+| dmm-ptown-super-arena-sakudaira | － | 成功 | 許可 | HTTP 200 (276KB) | 402 | 0 | 0 | － |
+| dmm-ptown-dynam-nagano-saku | － | 成功 | 許可 | HTTP 200 (402KB) | 570 | 7 | 1 | － |
+| dmm-ptown-yahho-saku | － | 成功 | 許可 | HTTP 200 (398KB) | 573 | 0 | 0 | － |
+| dmm-ptown-babide-saku | － | 成功 | 許可 | HTTP 200 (540KB) | 787 | 3 | 1 | － |
+
+## dmm-ptown-amuamu の抽出サンプル
+
+- 2026-12-23 アムアム 新台入替 (新台入替)
+- 2026-12-16 アムアム 新台入替 (新台入替)
+- 2026-12-21 アムアム 取材 (取材)
+- 2026-12-22 アムアム 取材 (取材)
+- 2026-11-28 アムアム 来店 (来店)
+- 2026-11-28 アムアム 取材 (取材)
+- 2026-11-11 アムアム 取材 (取材)
+
+## dmm-ptown-amuamu の診断
+
+- 日付のみ（キーワードなし）のブロック: 24
+- キーワードのみ（日付なし）のブロック: 12
+- 抽出に至らなかった例:
+  - [日付なし] 取材来店情報
+  - [日付なし] 来店レポート
+  - [日付なし] グランドオープン・新装開店
+  - [日付なし] 来店レポート
+  - [日付なし] 最新の来店レポート
+- 取材/来店/スケジュール関連リンク:
+  - 取材来店情報 → https://p-town.dmm.com/schedules
+  - 来店レポート → https://p-town.dmm.com/shop_reports
+
+## dmm-ptown-maruhan-saku の診断
+
+- 日付のみ（キーワードなし）のブロック: 24
+- キーワードのみ（日付なし）のブロック: 9
+- 抽出に至らなかった例:
+  - [日付なし] 取材来店情報
+  - [日付なし] 来店レポート
+  - [日付なし] グランドオープン・新装開店
+  - [日付なし] 来店レポート
+  - [日付なし] 最新の来店レポート
+- 取材/来店/スケジュール関連リンク:
+  - 取材来店情報 → https://p-town.dmm.com/schedules
+  - 来店レポート → https://p-town.dmm.com/shop_reports
+  - 2025/09/03 10:00〜22:45 PR 時間の経過と共に、取材対象機 → https://p-town.dmm.com/shops/nagano/5604/reports/423790
+  - 2025/08/03 10:00〜22:45 PR 時間の経過と共に、取材対象機 → https://p-town.dmm.com/shops/nagano/5604/reports/412789
+  - 2025/07/23 10:00〜22:45 PR 時間の経過と共に、取材対象機 → https://p-town.dmm.com/shops/nagano/5604/reports/401807
+  - 2025/07/13 10:00〜22:45 PR 時間の経過と共に、取材対象機 → https://p-town.dmm.com/shops/nagano/5604/reports/401805
+
+## dmm-ptown-super-arena-sakudaira の診断
+
+- 日付のみ（キーワードなし）のブロック: 26
+- キーワードのみ（日付なし）のブロック: 7
+- 抽出に至らなかった例:
+  - [日付なし] 取材来店情報
+  - [日付なし] 来店レポート
+  - [日付なし] グランドオープン・新装開店
+  - [日付なし] 来店レポート
+  - [日付なし] 最新の来店レポート
+- 取材/来店/スケジュール関連リンク:
+  - 取材来店情報 → https://p-town.dmm.com/schedules
+  - 来店レポート → https://p-town.dmm.com/shop_reports
+
+## dmm-ptown-dynam-nagano-saku の抽出サンプル
+
+- 2027-03-15 ダイナム佐久 取材 (取材)
+- 2027-02-15 ダイナム佐久 取材 (取材)
+- 2027-01-15 ダイナム佐久 取材 (取材)
+- 2026-12-30 ダイナム佐久 取材 (取材)
+- 2026-12-16 ダイナム佐久 新台入替 (新台入替)
+- 2026-12-21 ダイナム佐久 新台入替 (新台入替)
+- 2026-12-22 ダイナム佐久 新台入替 (新台入替)
+
+## dmm-ptown-dynam-nagano-saku の診断
+
+- 日付のみ（キーワードなし）のブロック: 26
+- キーワードのみ（日付なし）のブロック: 11
+- 抽出に至らなかった例:
+  - [日付なし] 取材来店情報
+  - [日付なし] 来店レポート
+  - [日付なし] グランドオープン・新装開店
+  - [日付なし] 来店レポート
+  - [日付なし] 最新の来店レポート
+- 取材/来店/スケジュール関連リンク:
+  - 取材来店情報 → https://p-town.dmm.com/schedules
+  - 来店レポート → https://p-town.dmm.com/shop_reports
+  - 2026/03/15 10:00〜23:00 REAL取材 → https://p-town.dmm.com/shops/nagano/5605/reports/494474
+
+## dmm-ptown-yahho-saku の診断
+
+- 日付のみ（キーワードなし）のブロック: 18
+- キーワードのみ（日付なし）のブロック: 6
+- 抽出に至らなかった例:
+  - [日付なし] 取材来店情報
+  - [日付なし] 来店レポート
+  - [日付なし] グランドオープン・新装開店
+  - [キーワードなし] 最終更新日: 12/14 （月）
+  - [キーワードなし] 1位 11月23日（月）
+- 取材/来店/スケジュール関連リンク:
+  - 取材来店情報 → https://p-town.dmm.com/schedules
+  - 来店レポート → https://p-town.dmm.com/shop_reports
+
+## dmm-ptown-babide-saku の抽出サンプル
+
+- 2026-12-09 バビデ 新台入替 (新台入替)
+- 2026-11-18 バビデ 新台入替 (新台入替)
+- 2026-11-11 バビデ 新台入替 (新台入替)
+
+## dmm-ptown-babide-saku の診断
+
+- 日付のみ（キーワードなし）のブロック: 20
+- キーワードのみ（日付なし）のブロック: 3
+- 抽出に至らなかった例:
+  - [日付なし] 取材来店情報
+  - [日付なし] 来店レポート
+  - [日付なし] グランドオープン・新装開店
+  - [キーワードなし] 最終更新日: 12/21 （月）
+  - [キーワードなし] 1位 12月8日（火）
+- 取材/来店/スケジュール関連リンク:
+  - 取材来店情報 → https://p-town.dmm.com/schedules
+  - 来店レポート → https://p-town.dmm.com/shop_reports
 
 ## 判定の見方
 
